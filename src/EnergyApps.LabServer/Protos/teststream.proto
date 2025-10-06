@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+option csharp_namespace = "EnergyApps.LabServer.Protos";
+
+import "google/protobuf/timestamp.proto";
+
+package energyappslab;
+
+service TestEvents {
+  rpc Subscribe (SubscribeRequest) returns (stream TestEventData);
+}
+
+message SubscribeRequest {
+  repeated string filter = 1;
+}
+
+message TestEventData {
+  google.protobuf.Timestamp time = 1;
+  string event_name = 2;
+  int32 event_value = 3;
+}

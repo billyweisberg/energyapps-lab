@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net5.0</TargetFramework>
+    <PackageId>EnergyApps.Console</PackageId>
+    <Version>1.2.0</Version>
+    <Authors>Bill Weisberg</Authors>
+    <Company>Energy Apps</Company>
+    <Product>EnergyApps CLI</Product>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="System.Console" Version="4.3.1" />
+  </ItemGroup>
+
+</Project>

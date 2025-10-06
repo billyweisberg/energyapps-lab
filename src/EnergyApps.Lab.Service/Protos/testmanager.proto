@@ -1,0 +1,44 @@
+syntax = "proto3";
+option csharp_namespace = "EnergyApps.Lab.Service";
+import "google/protobuf/timestamp.proto";
+
+service TestManager {
+    rpc GetTests (GetTestsRequest) returns (GetTestsResponse);
+
+    rpc UnaryCall (TestRequest) returns (TestResponse);
+
+    rpc StreamingFromServer (TestRequest) returns (stream TestResponse);
+
+    rpc StreamingFromClient (stream TestRequest) returns (TestResponse);
+
+    rpc StreamingBothWays (stream TestRequest) returns (stream TestResponse);
+}
+
+message TestItem {
+    string partitionKey = 1;
+    string rowKey = 2;
+    int32 testInt = 3;
+}
+
+message Tests {
+    string partitionKey = 1;
+    repeated TestItem items = 2;
+}
+
+message GetTestsRequest {
+    string partitionKey = 1;
+}
+
+message GetTestsResponse {
+    Tests tests = 1;
+}
+
+message TestRequest {
+    int32 count = 1;
+}
+
+message TestResponse {
+    int32 index = 1;
+    int32 count = 2;
+    string message = 3;
+}

@@ -1,0 +1,29 @@
+syntax = "proto3";
+
+option csharp_namespace = "EnergyApps.LabServer.Protos";
+
+package energyappslab;
+
+message TestItem {
+    string partitionKey = 1;
+    string rowKey = 2;
+    int32 testInt = 3;
+}
+
+message Tests {
+    string partitionKey = 1;
+    repeated TestItem items = 2;
+}
+
+message GetRequest {
+    string partitionKey = 1;
+}
+
+message GetResponse {
+    Tests tests = 1;
+}
+
+// The TestManager service definition.
+service TestManager {
+    rpc Get(GetRequest) returns (GetResponse);
+}
